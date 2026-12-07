@@ -1,0 +1,157 @@
+{
+  "week": "2026-12-07",
+  "generatedAt": "2026-12-07T00:50:34.345Z",
+  "since": "2026-11-30",
+  "source": "github search (created within 7d, sorted by stars)",
+  "repos": [
+    {
+      "repo": "wrong-nebula/forma",
+      "url": "https://github.com/wrong-nebula/forma",
+      "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "lang": "Rust",
+      "stars": 11239,
+      "forks": 905,
+      "created": "2026-12-02T18:09:07Z",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "readme": "# Forma\n\n**A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.**\n\n  \n\nForma replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Forma-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.\n\n| Metric | Stock Headless Blender 5.3 (`bpy`) | **Forma** | Improvement |\n|---|---:|---:|---:|\n| **Cold-Start Eval + GLB Export** | 1,306.8 ms | **15.3 ms** 8-model suite (`3.9 ms` batch flange) | **~77×–89× faster** |\n| **Completion Tokens (12-model avg)** | 294,661 total | **84,551 total** | **3.49× fewer** (up to **15.5×**) |\n| **Pass Rate (12 models / 9 labs)** | 79.1% (`bpy`) | **95.5% – 100%** | **+16.4 pp** |\n| **Binary / Install Footprint** | 953 MB | **~1.7–1.8 MB** native (**~0.8–0.99 MB** WASM) | **~530× smaller** |\n| **Peak Memory RSS** | 223 MB | **~6–14 MB** (`6.1 MB` macOS / `13.5 MB` Linux) | **~16×–36× less RAM** |\n| **MCP Tool Schema Budget** | — | **900 `o200k` tokens** (4 tools, Native = WASM) | Fused 1-turn `eval+out[]` |\n\n---\n\n## Features\n\n- **Declarative `Forma-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.\n- **Fast, Watertight Pure-Rust Kernel:** Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking & fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, `pipe`, `loft` (`segs` 8..128), helical `thread`, `sweep`, `text3d`, and `pattern_linear`/`pattern_radial`.\n- **Spatial Constraints, Feature Queries & Deterministic Craftsmanship Lint:** Relational placement (`| on(base)`, `| align(axis, min|center|max, val)`), BVH-accelerated 3D `clearance(a, b)`, 2D `section(part, z)` loop"
+    },
+    {
+      "repo": "larpcity/larp",
+      "url": "https://github.com/larpcity/larp",
+      "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "lang": "HLSL",
+      "stars": 5836,
+      "forks": 1056,
+      "created": "2026-12-05T11:09:19Z",
+      "topics": [],
+      "readme": "# larp (Community Enhanced Fork)\n\n[![CI](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/gamingwithhomie/larp?label=latest%20stable)](https://github.com/gamingwithhomie/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\nA modified version of [VIctory](https://github.com/Marvisak/VIctory), a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/gamingwithhomie/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/gamingwithhomie/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`"
+    },
+    {
+      "repo": "mxhm11cr/WSM",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "lang": "C++",
+      "stars": 4459,
+      "forks": 284,
+      "created": "2026-12-02T08:36:55Z",
+      "topics": [],
+      "readme": "WSM\nWindows Subsystem for macOSLike WSL — but for macOS apps.\n  \n\nWSM brings macOS applications to your Windows desktop. Inspired by the convenience of WSL, it manages a virtualized macOS runtime in the background and presents supported apps in their own windows alongside your Windows applications.\n\nAfter setup, add an app through the WSM library or open a supported Mac installer from File Explorer. WSM integrates app windows with the Windows taskbar, offers Start menu and desktop shortcuts, and provides shared clipboard and Windows drive access. The runtime can pause when idle and resume when needed.\n\n> **Still in development — for users and media:** WSM is not yet fully stable or a finished product. Version 0.2.6 improves responsiveness with approximately 60 fps app streaming and roughly 30 ms input-to-picture response in development measurements. It adds AMD and Windows-on-ARM support paths and regular iOS Simulator support. Hardware and application compatibility still vary; physical AMD/ARM64 validation remains limited, and software emulation on ARM64 is substantially slower.\n\nPlease search existing [issues](https://github.com/mxhm11cr/WSM/issues) before opening a new one. Add useful details and diagnostics to an existing report when it matches your problem, rather than posting duplicates or repeated requests for updates. This project is still at the beginning: we need time to investigate, test and improve it. Thank you for giving us room to work and helping with clear, respectful reports.\n\n[Download 0.2.6](https://github.com/mxhm11cr/WSM/releases/download/v0.2.6/WSM-Setup-0.2.6.exe) · [Getting started](#getting-started) · [Discord](https://discord.gg/xYSAg4SfAJ) · [Features](#features) · [Screenshots](#screenshots) · [Performance](#performance) · [How it works](#how-it-works) · [FAQ](#faq)\n\n## See it running\n\n### iOS Simulator on Windows\n\nhttps://github.com/user-attachments/assets/9007e6b3-848b-4b0f-9528-843d5ef581c4\n\n[Watch the full iOS Simulator video](docs/media/ios.mp4)\n\niOS Simulator is now a supported feature, rather than experimental. For the best experience, use a PC with **at least 16 GB RAM**, and allocate **at least 8 GB RAM and preferably 6 or m"
+    },
+    {
+      "repo": "openai/mcpfs",
+      "url": "https://github.com/openai/mcpfs",
+      "desc": "MCP Filesystem Tools",
+      "lang": "Rust",
+      "stars": 2560,
+      "forks": 139,
+      "created": "2026-12-01T22:52:12Z",
+      "topics": [],
+      "readme": "# mcpfs\n\nExpose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input.\n\n**mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust.** Mounting a server processes its catalog immediately, before you open a file or run a tool. A slow or faulty server can delay startup for every server on the same mount.\n\n## Build\n\nFrom the repository root on Linux, build all three binaries with Rust and Cargo. The TLS backend needs a C compiler, `pkg-config`, and OpenSSL development headers.\n\n```sh\ncargo build --workspace --locked --release\n```\n\nThe binaries are `target/release/mcpfs-fusefs` (local mounts), `target/release/mcpfs-virtiofs` (VM backend), and `target/release/mcpfs` (guest helper).\n\n## Examples\n\nTo try mcpfs on a FUSE-capable host, run the single-server demo. It mounts the bundled Python fixture, reads a resource and a skill, invokes a tool, and unmounts on exit.\n\n```sh\n./examples/fuse-single/run.sh\n```\n\n| Adapter | One MCP server | Multiple MCP servers |\n| --- | --- | --- |\n| FUSE | [fuse-single](examples/fuse-single/README.md) | [fuse-multi](examples/fuse-multi/README.md) |\n| QEMU virtio-fs | [qemu-single](examples/qemu-single/README.md) | [qemu-multi](examples/qemu-multi/README.md) |\n\n## Mount with FUSE\n\nRun these commands from the repository root on Linux. For an unprivileged mount, the user needs access to `/dev/fuse` and the FUSE 3 `fusermount3` helper. The mounted tool scripts use Bash.\n\n```bash\nmkdir -p /tmp/openai-docs\ntarget/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs\n```\n\nThe mount runs in the foreground. In another terminal, read the tool's manual, run a search, and unmount it.\n\n```bash\nls /tmp/openai-docs/tools\n/tmp/openai-docs/tools/list_api_endpoints --help\n/tmp/openai-docs/tools/list_api_endpoints\n/tmp/openai-docs/tools/search_openai_docs --pretty --query 'Responses API streaming' --limit=1\nfusermount3 -u -- /tmp/openai-docs\n```\n\nThis example uses the public documentation "
+    },
+    {
+      "repo": "ibelick/skills",
+      "url": "https://github.com/ibelick/skills",
+      "desc": "Making things with agents.",
+      "lang": "Markdown",
+      "stars": 1752,
+      "forks": 65,
+      "created": "2026-11-30T08:15:42Z",
+      "topics": [
+        "skills"
+      ],
+      "readme": "![Skills](assets/cover.png)\n\n# Skills\n\nMaking things with agents.\n\nBrowse them on [UI Skills](https://www.ui-skills.com/skills/ibelick).\n\n## Install\n\n```sh\nnpx skills add ibelick/skills\n```\n\nFrom a local checkout, run `npx skills add .` in the repo root.\n\n## Skills\n\n- [extract-taste](skills/extract-taste/SKILL.md) — Turn a site, image or video into a canvas of its taste: palette, fonts, type and key elements, rebuilt in real code.\n- [session-reels](skills/session-reels/SKILL.md) — Turn past coding-agent sessions into a swipeable feed of short reels.\n- [filming-software](skills/filming-software/SKILL.md) — Make product films with camera moves, hard cuts, and frame-by-frame rendering.\n- [photographing-software](skills/photographing-software/SKILL.md) — Make photographic images of software on realistic device screens.\n- [device-frames](skills/device-frames/SKILL.md) — Frame screenshots, videos, and live mockups in device hardware.\n- [create-canvas](skills/create-canvas/SKILL.md) — Build a freeform canvas to explore and compare ideas.\n- [component-canvas](skills/component-canvas/SKILL.md) — Explore live UI components and their variants in a pan-and-zoom canvas.\n- [create-design-md](skills/create-design-md/SKILL.md) — Document an existing product’s design tokens and conventions in `DESIGN.md`.\n- [improve-ui](skills/improve-ui/SKILL.md) — Audit a product surface and write implementation plans for verified UI issues.\n- [ui-skills-root](skills/ui-skills-root/SKILL.md) — Find the smallest useful set of UI skills for a task.\n- [baseline-ui](skills/baseline-ui/SKILL.md) — Clean up spacing, hierarchy, typography, and layout.\n- [fixing-accessibility](skills/fixing-accessibility/SKILL.md) — Audit and fix accessibility issues in interfaces.\n- [fixing-metadata](skills/fixing-metadata/SKILL.md) — Fix page metadata, search previews, and social share cards.\n- [fixing-motion-performance](skills/fixing-motion-performance/SKILL.md) — Diagnose and fix animation jank.\n\n## License\n\n[MIT](LICENSE)"
+    },
+    {
+      "repo": "luka0x12/Lyra",
+      "url": "https://github.com/luka0x12/Lyra",
+      "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+      "lang": "Python",
+      "stars": 1717,
+      "forks": 194,
+      "created": "2026-12-02T20:52:39Z",
+      "topics": [],
+      "readme": "# Lyra-326M\n\nA 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens, on a single NVIDIA RTX 3060 Ti (8 GB VRAM), by a 14-year-old in Serbia.\n\nThis repository contains the complete pipeline: data streaming, pretraining, supervised fine-tuning (SFT), and the custom terminal chat interface.\n\n**Model Weights:**\n- Base Model: [luka0x12/Lyra-326M-base](https://huggingface.co/luka0x12/Lyra-326M-base)\n- Instruct Model: [luka0x12/Lyra-326M-Instruct](https://huggingface.co/luka0x12/Lyra-326M-Instruct)\n\n## The Build\n\n- **Pretraining (PTL-1):** 195,312 steps on a mixture of FineWeb-Edu (70%), Cosmopedia v2 (20%), and Python-Edu (10%). Reached a validation loss of 2.32 nats (perplexity 10.19).\n- **SFT (Second Voice):** ~78k examples using length-bucketed batches and assistant-only loss masking. Taught the base model to answer questions, refuse gracefully, and stop rambling.\n- **Hardware:** One RTX 3060 Ti, 32 GB system RAM. Sustained ~10,000 tok/s during pretraining. Total wall-clock time: ~180 hours. Total energy: ~57 kWh.\n\n## Repository Structure\n\n```text\nLyra/\n├── model.py              # Custom GPT architecture (RMSNorm, SwiGLU, QK-norm, residual scaling)\n├── data.py               # Streaming pretraining data builder (crash-safe, zero-copy memmap)\n├── train.py              # Pretraining loop with custom TUI dashboard and VRAM management\n├── sft_data.py           # SFT corpus builder (normalizes schemas, applies loss masks)\n├── instruct.py           # SFT training loop with bucketed batching\n├── chat.py               # Ollama-style terminal chat interface with live context gauges\n├── generate.py           # One-shot text continuation for the base model\n├── pretrain_test.py      # 9-prompt sanity check for the base model\n├── tools/\n│   └── export_release.py # Strips optimizer states, dedupes tied weights, exports safetensors\n├── docs/\n│   ├── architecture.md   # Deep-dive technical writeup and failure ledger\n│   ├── index.html        # Interactive documentation site\n│   ├── style.css\n│   └── main.js\n└── data/\n    └── sft/\n        └── lyra_sft.jsonl # The custom 1,000-example persona/identity dataset\n```\n\n## Running Locally\n\nYou do not need to train th"
+    },
+    {
+      "repo": "okimesem1983/blender-ai-mcp-addon",
+      "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+      "lang": "",
+      "stars": 1576,
+      "forks": 4,
+      "created": "2026-12-04T15:18:15Z",
+      "topics": [
+        "ai-agents",
+        "ai-assistant",
+        "blender",
+        "blender-addon",
+        "blender-ai",
+        "blender-automation",
+        "blender-mcp",
+        "blender-plugin",
+        "blender-scripting",
+        "bpy",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "llm",
+        "mcp",
+        "mcp-for-blender",
+        "mcp-server",
+        "model-context-protocol",
+        "ollama",
+        "opencode"
+      ],
+      "readme": "# mcp-for-blender-pro\n\n### Your Blender scene. Your AI models. One creative workspace.\n\n**An AI assistant for Blender that can inspect your scene, build objects, edit materials, find assets and carry out multi-step workflows—with a visual chat workspace and a built-in Model Context Protocol (MCP) server.**\n\n![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-E87D0D?logo=blender&logoColor=white)\n![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-98D85B)\n![Windows x64](https://img.shields.io/badge/download-Windows_x64-357EC7)\n![MIT](https://img.shields.io/badge/license-MIT-blue)\n\n[Download](https://github.com/okimesem1983/blender-ai-mcp-addon/releases/latest) · [Getting started](docs/QUICKSTART.md) · [Connections and agents](docs/CONNECTIONS.md)\n\n![AI chat workspace with a live Blender scene preview](docs/images/studio.png)\n\n## Turn a creative brief into scene operations\n\nStart with an idea. Ask the assistant to inspect your scene, create a product-display layout, arrange objects, assign materials or prepare an export. Follow its actions in the conversation and inspect the result in the viewport preview. Keep working in Blender throughout the process.\n\n**mcp-for-blender-pro brings conversation, scene tools, model choice and agent workflows together.** It is designed for artists who want faster iteration, technical artists who automate repetitive work, and developers connecting AI tools to Blender.\n\n## Why choose mcp-for-blender-pro?\n\n| Capability | What it gives you |\n|---|---|\n| **Blender-aware assistance** | Scene and object inspection gives the assistant context before it acts. |\n| **A visual Studio workspace** | Chat, scene objects, viewport snapshots, approvals and a task board in a companion window. |\n| **Your choice of AI** | Connect supported cloud providers, local Ollama models or compatible custom endpoints. |\n| **Saved connections** | Keep work and personal connections separate, including multiple keys for the same provider. |\n| **One assistant or a team** | Use a single model for quick changes, or managers, workers and reviewers for structured tasks. |\n| **Built-in MCP server** | Connect OpenCode and other clients supporting authentica"
+    },
+    {
+      "repo": "paipiange/uncensored-nsfw-ai-zh",
+      "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+      "desc": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+      "lang": "HTML",
+      "stars": 1290,
+      "forks": 264,
+      "created": "2026-12-01T11:45:03Z",
+      "topics": [],
+      "readme": "# 无审查 NSFW AI 工具导航（八语完整开源版）\n\n[![LINUX DO](https://img.shields.io/badge/LINUX_DO-社区认可-111111?style=flat-square)](https://linux.do/)\n[![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=flat-square)](https://paipiange.github.io/uncensored-nsfw-ai-zh/)\n[![Languages](https://img.shields.io/badge/Languages-8_Languages_%2B_RTL-0969da?style=flat-square)](#多语言直达)\n[![Tools](https://img.shields.io/badge/Tools-64_Tools_%2F_8_Guides-6f42c1?style=flat-square)](#8-款精选开源模型显存速查)\n[![License: MIT](https://img.shields.io/badge/License-MIT-black?style=flat-square)](./LICENSE)\n\n> **18+ 提示与底线说明**：本项目面向成年开发者与 AI 创作者，收录 **64 款**无审查 AI 图像、视频与大语言模型工具，以及 **8 款**主流开源模型的本地部署参数与示例教程。**不收录**任何涉及未成年人、未经同意的真实人物换脸/深度伪造（Deepfake）、脱衣（Undress / Nudify）应用及盗版内容。\n\n- **在线体验（GitHub Pages）**：https://paipiange.github.io/uncensored-nsfw-ai-zh/\n- **开源仓库**：https://github.com/paipiange/uncensored-nsfw-ai-zh（**全部代码、语言包与静态资源 100% 完整开源，无任何未开源后端或付费限制**）\n- **特别致谢社区**：感谢 **[LINUX DO](https://linux.do/)** 社区与各位佬友的支持与反馈，本项目遵循社区开源精神完整开放，欢迎 Fork、魔改与二开。\n- **英文原站致谢**：原始内容清单与原始视觉设计来自 [@alannnfx](https://x.com/alannnfx) 的 [uncensored-nsfw-ai.pages.dev](https://uncensored-nsfw-ai.pages.dev/)，本项目在其基础上完成了离线镜像化与八语工程改造。\n\n---\n\n## 相比原站做了哪些二次增强\n\n| 对比维度 | 英文原站 | 本开源版 |\n| :--- | :--- | :--- |\n| **多语言支持** | 仅英文单页 | **8 国语言实时无缝切换**（中/英/西/日/韩/法/越/阿），含**阿拉伯语完整 RTL 布局** |\n| **搜索检索** | 仅英文关键词 | **本土语言 + 英文双语混合检索**（切到任意语言都能用本地词或英文原名搜） |\n| **静态资源** | 仅在线站点 | **60 个媒体文件全量离线镜像**（56 WebP + 1 PNG + 3 MP4，总计仅 `2.29 MB`） |\n| **开源与自部署** | 无公开仓库 | **零依赖纯静态完整开源**，无需打包构建，Fork 后 30 秒即可上线 GitHub / Cloudflare Pages |\n| **中文与多语细节** | 无 | 年龄弹窗按语言自动重排年月日/日月年；提示词代码块保留英文原词方便直接复制进 ComfyUI / Forge |\n\n---\n\n## 核心数据一览\n\n- **64 款工具全收录**：`42` 款可在本地 PC 离线运行 · `46` 款完全免费 · `26` 款支持视频生成\n- **10 款 Qwen4-35B-A3B 无审查 GGUF**：覆盖 Uncensored、Heretic、Abliterated 与 UD 版本，附带近 30 天下载量和硬件提示\n- **8 款主流模型保姆级教程**：覆盖 SDXL、Pony、Illustrious、Chroma、Wan 2.2，附显存门槛、采样器/CFG 参数和一键复制 Prompt\n- **12 张快速上手卡片**：8 款免安装在线平台 3 步指引 + 4 款本地一键/进阶方案\n\n### 多语言直达（支持 `?lang=` 参数与自动记忆）\n\n| 中文（默认） | English | Español | 日本語 | 한국어 | Français | Tiếng Việt | العربية (RTL) |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| [打开](https://paipiange.github.io/uncensored-nsfw"
+    },
+    {
+      "repo": "Futureppo/fuck_baidunetdisk",
+      "url": "https://github.com/Futureppo/fuck_baidunetdisk",
+      "desc": "去你妈的限速，百度网盘不限速下载！",
+      "lang": "Go",
+      "stars": 1273,
+      "forks": 326,
+      "created": "2026-11-30T11:52:19Z",
+      "topics": [
+        "baidu",
+        "baidu-api",
+        "baidu-netdisk",
+        "baidu-pan",
+        "baidunetdisk",
+        "baidupan"
+      ],
+      "readme": "fuck_baidunetdisk\n\n  Baidu Netdisk client accelerated download tool\n  Unlimited acceleration tickets · Unlimited acceleration time\n\n  Project ·\n  Releases ·\n  License\n\n  \n  \n  \n  \n\n  \n\n  简体中文 | English | 日本語\n\n---\n\n> [!WARNING]\n> **Read before use:** This tool installs a local CA certificate, modifies the client proxy or system hosts, listens on local ports, and terminates/restarts the Baidu Netdisk client process. These are high-privilege, high-risk operations. Be sure to read the full Disclaimer below; continued use means you have read and agree to it.\n\n## Disclaimer\n\n> Read this disclaimer in full before use. By downloading, running, or continuing to use this tool, you confirm that you understand and voluntarily accept all of the following. If you do not agree, stop using it immediately and delete this tool and related files.\n\n1. **Unofficial nature**: This is a personal open-source project with no affiliation to Baidu or the official Baidu Netdisk team. It is not authorized, endorsed, or supported by them. Names and trademarks mentioned belong to their respective owners.\n2. **Purpose**: This tool is for personal learning, research, and technical exchange only. It must not be used for commercial purposes, resale, paid downloading services, illegal profit, or any use that violates laws, regulations, or public order.\n3. **Terms of service risk**: Using this tool may violate Baidu Netdisk's user agreement, terms of service, or operating rules, and may result in rate limiting, restricted features, abnormal membership benefits, warnings, or account bans.\n4. **Data and account risk**: This tool uses a local proxy and an HTTPS man-in-the-middle certificate and rewrites specific requests. This mechanism may be abused, misconfigured, or leak the certificate private key, potentially causing interrupted downloads, corrupted files, data loss, privacy leakage, or exposure of account information. Do not use it on untrusted networks or devices, and back up your data.\n5. **System and device risk**: The program installs a local CA certificate, modifies client proxy settings or `/etc/hosts`, listens on local ports, and terminates/restarts the Baidu Netdisk process. It may confl"
+    },
+    {
+      "repo": "EchoStretch/kstuff-ng",
+      "url": "https://github.com/EchoStretch/kstuff-ng",
+      "desc": "",
+      "lang": "C",
+      "stars": 1214,
+      "forks": 45,
+      "created": "2026-11-30T01:52:39Z",
+      "topics": [],
+      "readme": ""
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "week": "2026-12-07",
+  "generatedBy": "DeepSeek V4.1 Flash (主编)",
+  "items": [
+    {
+      "repo": "wrong-nebula/forma",
+      "summary": "用 1.7 MB 纯 Rust 重写「无头 Blender」，专给 AI agent 做 3D 建模",
+      "whyHot": "Blender 的 bpy 脚本又重又脆，它把 953 MB 换成 1.7 MB 单文件，还给出 77 倍冷启动、3.5 倍省 token 的对照表，一周 1.1 万星",
+      "brief": "定位是给 agent 用的无头建模器：声明式管道语言串起几何操作，选择器按语义命名，不碰易碎的顶点索引。内核是纯 Rust 多面体网格，默认要求水密流形布尔，带事务快照。自带零 GPU 渲染器，四视图 PNG 三毫秒出图，还能导带尺寸的 SVG 工程图。导出覆盖 GLB、OBJ、STL、3MF 与解析式 B-Rep 的 STEP。MCP 四个工具只占 900 token。冷启动加导出 15.3 ms 对 1306.8 ms，峰值内存 6-14 MB 对 223 MB。",
+      "forYou": "你天天用 Blender 建模，又带 agent 团队：它把「让 agent 改几何」和「你手上的完整 Blender」分开，值得在试验目录先跑一轮。",
+      "tags": ["Blender", "3D 建模", "Rust", "MCP", "agent"],
+      "relevance": "high"
+    },
+    {
+      "repo": "larpcity/larp",
+      "summary": "上周那个 GTA6 兼容层长成社区分支，带完整发布流程和 A/N 双显卡通道",
+      "whyHot": "上周榜首只有 1 帧，这周的增强 fork 把「装、配、排错」写成手册，几天近 6 千星、1 千多 fork",
+      "brief": "基于 VIctory 的社区增强分支，让 Xbox 游戏代码在 Windows 上经 D3D12 原生跑，仓库不含游戏文件。工程部分比内核更值得看：FULL 与 UPDATE 分包，前者整包含配置脚本与 DLSS/FSR/着色器替换，后者 15.7 MB 只换 exe，保留存档和着色器缓存；N 卡先跑 nv-profile 调着色器堆；另给 Linux/Proton 和 AMD 通道。文档把崩溃按 exit code 做成自查表。",
+      "forYou": "游戏本身跟你无关。值得看的是它把「一个 hack 怎么变成别人能用的发行物」写全了：分包、缓存不外抛、按显卡分通道。",
+      "tags": ["GTA6", "D3D12", "兼容层", "发布工程"],
+      "relevance": "low"
+    },
+    {
+      "repo": "mxhm11cr/WSM",
+      "summary": "在 Windows 上装个后台 macOS 运行时，Mac 应用像普通窗口开在任务栏",
+      "whyHot": "「WSL，但换成 macOS 应用」这句话太直白，加上 Xcode、Logic Pro、Safari 的实际运行视频，四天四千多星",
+      "brief": "后台跑一个虚拟化的 macOS，应用以独立窗口出现在 Windows 桌面，有自己的任务栏图标、拖边缩放和真实菜单。自带 38 个系统应用，支持 .dmg/.pkg 安装、剪贴板共享、盘符挂载、空闲暂停。0.2.6 版声称约 60 fps 串流、30 ms 输入延迟，加了 AMD 与 ARM 路径和正式 iOS 模拟器。硬要求 Hypervisor Platform、Vulkan 显卡、6 GB 内存起。",
+      "forYou": "你的活全在 Windows 上，偶尔要验 iOS 侧效果时这是最省事的路；但它是虚拟机，别指望在里面跑重活。",
+      "tags": ["Windows", "macOS", "虚拟机", "Xcode"],
+      "relevance": "medium"
+    },
+    {
+      "repo": "openai/mcpfs",
+      "summary": "把 MCP server 挂成只读文件系统，工具变成能直接跑的 shell 命令",
+      "whyHot": "OpenAI 官方号发的开发者 demo，思路反常：不给 agent 加工具，而是让工具变成文件；一天多两千多星",
+      "brief": "用 Linux FUSE 把一到多个 MCP server 挂到目录：工具进 tools/、资源进 resources/、skill 进 skills/，可直接 ls、cat、grep。每个工具另生成一个 shell 脚本，带具名参数或 JSON 输入。多 server 挂载时同名工具加前缀区分，skill 冲突各自保留 SKILL.md。另有 virtio-fs 后端把同一目录共享给 Linux 虚机。作者自标「开发者 demo」，并提醒挂载时会立即拉全量目录。",
+      "forYou": "你挂了一堆 MCP（Blender、Windows、逆向、GitHub），这套「用 grep 找工具」比逐个翻 schema 快；本体要 Linux，先借思路。",
+      "tags": ["MCP", "FUSE", "Rust", "文件系统"],
+      "relevance": "medium"
+    },
+    {
+      "repo": "ibelick/skills",
+      "summary": "一批做界面、做内容的 agent skill，能把过去的编码会话剪成可滑动短视频",
+      "whyHot": "作者是 UI 圈有名的前端，这批 skill 不空谈、每条对应一个具体产出；「把会话剪成 reels」那条最出圈",
+      "brief": "十几个 SKILL.md 分三类。视觉：extract-taste 把站点、图片或视频拆成配色字体版式的「口味画布」再用真代码重建；photographing-software 拍进真实设备屏、device-frames 套外壳。内容：filming-software 用镜头运动做产品片；session-reels 把编码会话变成可滑动短视频。工程：improve-ui、baseline-ui、fixing-accessibility 各修一类具体问题。装法一条 npx skills add。",
+      "forYou": "你自己就在写一堆 skill，这份的颗粒度值得抄：一个 skill 只对应一个能验收的产出。session-reels 还能直接喂短视频。",
+      "tags": ["skill", "agent", "UI", "短视频"],
+      "relevance": "high"
+    },
+    {
+      "repo": "luka0x12/Lyra",
+      "summary": "14 岁少年用单张 RTX 3060 Ti 从零训出 326M 模型，附完整流水线与踩坑账本",
+      "whyHot": "「单卡 8 GB、180 小时、57 度电」这种硬数字，加上作者把 9 个 bug 全写出来，两天一千七百星",
+      "brief": "从零写的 decoder-only Transformer，326M 参数，6.4B token，195,312 步，验证损失 2.32 nats（困惑度 10.19），预训练稳定约 1 万 token/s。SFT 约 7.8 万条样本，按长度分桶、只对 assistant 段算损失，教模型会答会拒不啰嗦。数据流到终端聊天全开源，权重在 HF。docs/architecture.md 的失败账本比代码值钱：假损失、resume 回退两万步、CUDA graph 撞梯度累加。",
+      "forYou": "单卡 8 GB 从零训到能聊的完整配方，正好补你本地推理线缺的「自己训一个」，失败账本能当排错清单。",
+      "tags": ["LLM", "从零训练", "单卡", "PyTorch"],
+      "relevance": "high"
+    },
+    {
+      "repo": "okimesem1983/blender-ai-mcp-addon",
+      "summary": "给 Blender 装个 AI 助手：一个聊天窗加内置 MCP server，能读场景、建物体、改材质",
+      "whyHot": "Blender 加 MCP 是这半年最热的方向，它把聊天、场景操作、审批、任务板塞进一个侧窗，云端和本地 Ollama 都接；但 fork 只有 4，热度和采用得分开看",
+      "brief": "Blender 4.2+ 插件，Windows x64 有现成安装包，MIT。核心是伴随窗口：一边聊天，一边是场景物体列表和视口快照，操作前先读场景再动手；改材质、布产品展示位、准备导出都能走多步流程。内置 MCP server，外部 agent 也能接进来；模型可接 ChatGPT、Claude、Gemini，也可接本地 Ollama 或兼容端点，工作和个人连接分开保存。提供逐条审批，避免 agent 直接改坏场景。",
+      "forYou": "你的主力就是 Blender，这个把「agent 先看场景再动手」做成了界面；建议装副版本试，别直接上工作文件。",
+      "tags": ["Blender", "MCP", "Ollama", "插件"],
+      "relevance": "high"
+    },
+    {
+      "repo": "paipiange/uncensored-nsfw-ai-zh",
+      "summary": "一份 64 款无审查 AI 图像/视频工具导航，附 8 款开源模型的显存与参数表",
+      "whyHot": "中文圈一直缺这种成体系的索引，作者把英文站整站镜像下来还做了八语和离线资源，两周千星",
+      "brief": "纯静态单页，零依赖无构建，fork 后能直接挂 Pages。收录 64 款工具，标了哪些可本地离线跑（42 款）、完全免费（46 款）、能出视频（26 款）。干货在后半段的参数表：10 款 Qwen4-35B-A3B 无审查 GGUF 变体带近 30 天下载量；SDXL、Pony、Illustrious、Chroma、Wan 2.2 八款模型给了显存门槛、采样器和 CFG，提示词保留英文原词。作者明确划了底线：不收录未成年、真人换脸、脱衣和盗版。",
+      "forYou": "内容向未必用得上，但那份「模型 + 显存门槛 + 采样参数」速查表，对你在本机跑图像/视频模型有实际参考价值。",
+      "tags": ["AI 绘图", "本地部署", "显存", "工具导航"],
+      "relevance": "medium"
+    },
+    {
+      "repo": "Futureppo/fuck_baidunetdisk",
+      "summary": "用本地代理加自签 CA 拦住百度网盘客户端，把下载限速解开",
+      "whyHot": "项目名先出圈，加上「无限加速券、无限时长」这种口号，一周千星、三百多 fork",
+      "brief": "Go 写的本地工具，做法是在本机起代理并装一张自签 CA 证书，改写客户端与服务器之间的 HTTPS 请求，从而绕开限速；必要时还会改 hosts 并重启百度网盘进程。作者在 README 顶部就用警告框写清代价：装根证书、MITM、监听本地端口、杀客户端进程，都属于高权限高风险操作。免责声明也直说可能违反服务条款、导致限速、功能受限甚至封号，证书私钥配置不当还可能泄露账号信息。",
+      "forYou": "你在 Windows 上确实常跟网盘打交道，这条路能跑通，但要把「装一张根证书」当成一次动系统的操作，先备份再动手。",
+      "tags": ["Windows", "百度网盘", "代理", "MITM"],
+      "relevance": "medium"
+    },
+    {
+      "repo": "EchoStretch/kstuff-ng",
+      "summary": "一个 PS5 内核 payload：按固件版本打 ShellCore 补丁，跑未签名自制程序",
+      "whyHot": "PS5 越狱社区的老作者换代了 payload，直接把机型固件偏移表公开；仓库连 README 都没有，靠代码树本身吸引人",
+      "brief": "仓库没有任何说明文档，只能读代码。它是跑在 PS5 上的 payload，入口拿 rwpair 与 kpipe 内核读写原语，先过一道 r0gdb 引导块，再用锁收口内核读写。核心是 FPKG 管理器：按固件版本决定能否伪造包安装并放开 resume 闸门，标准构建最高支持 13.60，编译开关可到 14.10。ShellCore 补丁偏移写成按固件号索引的表，注释称对过成对的 MP4 与 ELF。另有 uELF 加载器、app.db 的 SQLite 补丁。",
+      "forYou": "你碰不到 PS5，但这份「按版本号索引偏移、再逐条对镜像」的表格做法，跟你做逆向时维护特征库是同一件事。",
+      "tags": ["PS5", "逆向", "偏移表", "kernel exploit"],
+      "relevance": "low"
+    }
+  ]
+}

@@ -20,6 +20,42 @@ export function loadConfig() {
   }
 }
 
+/**
+ * 是否处于暂停期。
+ *
+ * config/wecom.json 里的 pausedUntil 是一个日期（YYYY-MM-DD，按本机本地时区解析）。
+ * 在该日期之前的推送一律跳过，越过之后自动恢复，不需要任何人记得回来改。
+ *
+ * 为什么用日期而不是布尔开关：
+ *   Kairo 说「12 月 21 号再重新开始」——用 pausedUntil 就一次说清，
+ *   不用再定一个「到那天记得打开」的提醒任务。
+ */
+export function pauseState(now = new Date()) {
+  const cfg = loadConfig();
+  const raw = cfg.pausedUntil;
+  if (!raw) return { paused: false, until: null };
+
+  // 支持 "2026-12-21" 和 "2026-12-21T08:00" 两种写法
+  const until = new Date(String(raw).length === 10 ? `${raw}T00:00:00` : raw);
+  if (Number.isNaN(until.getTime())) return { paused: false, until: null };
+
+  return {
+    paused: now < until,
+    until: until.toISOString(),
+    untilLocal: until.toLocaleString('zh-CN'),
+  };
+}
+
+/** 暂停时要用的统一返回体 */
+function pausedResult(st) {
+  return {
+    ok: false,
+    paused: true,
+    reason: `推送已暂停，${st.untilLocal} 自动恢复`,
+    until: st.until,
+  };
+}
+
 export function saveConfig(cfg) {
   fs.mkdirSync(path.dirname(CONFIG), { recursive: true });
   fs.writeFileSync(CONFIG, JSON.stringify(cfg, null, 2), 'utf8');
@@ -27,6 +63,9 @@ export function saveConfig(cfg) {
 
 /** 发送文本消息（最长 2048 字节） */
 export async function sendText(text, webhook) {
+  const st = pauseState();
+  if (st.paused) return pausedResult(st);
+
   const url = webhook || loadConfig().webhook;
   if (!url) return { ok: false, error: '没有配置 webhook（config/wecom.json）' };
 
@@ -53,6 +92,9 @@ export async function sendText(text, webhook) {
 
 /** 发送 Markdown 消息（企业微信群机器人支持，最长 4096 字节） */
 export async function sendMarkdown(md, webhook) {
+  const st = pauseState();
+  if (st.paused) return pausedResult(st);
+
   const url = webhook || loadConfig().webhook;
   if (!url) return { ok: false, error: '没有配置 webhook（config/wecom.json）' };
 
@@ -109,9 +151,34 @@ if (ENTRY === SELF) {
 
   if (args[0] === '--config') {
     const cfg = loadConfig();
+    const st = pauseState();
     console.log('配置文件:', CONFIG);
     console.log('  webhook:', cfg.webhook ? cfg.webhook.slice(0, 60) + '…' : '(未配置)');
     console.log('  enabled:', cfg.enabled);
+    console.log('  pausedUntil:', cfg.pausedUntil || '(未设置)');
+    console.log('  当前状态:', st.paused ? `已暂停，${st.untilLocal} 恢复` : '正常推送');
+    process.exit(0);
+  }
+
+  if (args[0] === '--pause') {
+    const until = args[1];
+    if (!until || !/^\d{4}-\d{2}-\d{2}/.test(until)) {
+      console.error('用法: node notify.mjs --pause 2026-12-21');
+      process.exit(1);
+    }
+    const cfg = loadConfig();
+    cfg.pausedUntil = until;
+    saveConfig(cfg);
+    const st = pauseState();
+    console.log(`已暂停推送，${st.untilLocal} 自动恢复`);
+    process.exit(0);
+  }
+
+  if (args[0] === '--resume') {
+    const cfg = loadConfig();
+    delete cfg.pausedUntil;
+    saveConfig(cfg);
+    console.log('已取消暂停，恢复推送');
     process.exit(0);
   }
 

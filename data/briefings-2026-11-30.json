@@ -1,0 +1,96 @@
+{
+  "week": "2026-11-30",
+  "generatedBy": "DeepSeek V4.1 Flash (主编)",
+  "items": [
+    {
+      "repo": "Marvisak/VIctory",
+      "summary": "把 GTA6 的 Xbox 版机器码原样搬进 Windows 进程里跑，画面能出，世界内约 1 帧",
+      "whyHot": "GTA6 本身的热度，加上一周内冒出四个同类项目互相 fork，star 两天冲到 1.4 万；它大方承认自己只有 1 帧，反而更让人想围观",
+      "brief": "不模拟主机，而是把 Xbox Series 的 x86-64 游戏代码原封不动加载进自己的进程，由 VIctory 在下面补一套平台层，着色器和管线尽量提前离线转换。作者列了逐阶段状态表：开机、菜单、过场、序章都能跑通，角色带贴图光照和整头头发，缺光追阴影与间接光。世界内约 0.9-1.0 秒一帧，瓶颈只有帧率这一项。仓库不含游戏本体，必须自备正版。实测机是 Win11 + RX 6700 XT。",
+      "forYou": "跟你的场景无关，但「把主机二进制原样跑在 PC 进程里、底下补一层平台」这条路，和你做逆向时的加载器思路同源。",
+      "tags": ["GTA6", "重编译", "Rust", "兼容层"],
+      "relevance": "low"
+    },
+    {
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "summary": "同一个 GTA6 兼容层，专为 N 卡重做渲染：RTX 5070 上 1440p 能到 26-30 帧",
+      "whyHot": "主仓库只有 1 帧，这个分支直接把帧率拉到能玩，还叠上 DLSS 帧生成，fork 出来两天就 9 千星",
+      "brief": "基于 VIctory 的树重做渲染路径：RTX 40/50 接 DLSS 帧生成（40 系 2 倍，50 系最多 6 倍），20/30 系退到 FSR 3 或第三方 MFG Unlocker。自带 F1 设置菜单和 F3 性能面板，修掉了水面的黑块。README 大篇幅教你怎么交日志：play log 和 crash log 两份都要，还要报显卡型号、Win10/11 和版本号，说明这是个靠用户回传堆起来的项目。",
+      "forYou": "你要是有 N 卡，这是本周唯一真能跑起来的 GTA6 方案；但项目本身跟你的工作流无关，看个热闹就行。",
+      "tags": ["GTA6", "DLSS", "NVIDIA", "帧生成"],
+      "relevance": "low"
+    },
+    {
+      "repo": "alesha-pro/llm.asm",
+      "summary": "纯 x86-64 汇编写的 Qwen3-0.6B 推理器，15 KB，还能裸机启动、从零训练 Mini-GPT",
+      "whyHot": "零 libc、零依赖、十几 KB 跑大模型，还给出 64/64 对齐 PyTorch 的验证结果，反常识到必须点进去看",
+      "brief": "五个阶段全用 NASM 手写：01 是 15.1 KB 的静态 ELF 跑 Qwen3-0.6B，40 线程 126.8 tok/s，比 llama.cpp 的 CPU 路径快 18%-36%；02 是 25.4 KB 的可启动裸机 OS，KVM 下 134.9 tok/s、Proxmox 里不占磁盘；03 是从零写的 Mini-GPT 训练器带盲文 TUI，梯度余弦 1.0000000000；04 是 Ring -1 的 SVM 虚拟机监视器，用 MiniCPM5-2B 实时补内核崩溃；05 在 eBPF 里跑 INT8 RNN，中位 5.65 µs。",
+      "forYou": "直接对上你的本地 LLM 推理：0.6B 这种小模型用 15 KB 汇编跑完，比拉一整套运行时轻太多，值得在你这台机器上试一遍。",
+      "tags": ["汇编", "LLM", "裸机", "推理优化"],
+      "relevance": "high"
+    },
+    {
+      "repo": "ProjectLeonida/mandy",
+      "summary": "Leonida 的续作：GTA6 在 PC 上已经能在开放世界里正常玩，帧率约为主机的一半",
+      "whyHot": "从「只能跑过场」跨到「能在开放世界加载存档自由行动」，是这周四个 GTA6 项目里进度最靠前的一个",
+      "brief": "主线是 d3d12/ 目录里的 leonida.exe：主机代码原生执行、主机系统层重写，图形程序在你自己的机器上编译并翻译，因此不需要预先构建着色器包和资源包。作者说现在开放世界可玩，帧率约为主机的一半。原 Leonida 作者已离开，这个仓库接手并保留完整提交历史。同样不含游戏、密钥或可执行文件，也不解释怎么获取，不碰任何解密。",
+      "forYou": "游戏本身跟你无关。值得记的是它「在用户机器上现场编译翻译着色器」的取舍——省掉分发大包，这个工程选择可以借。",
+      "tags": ["GTA6", "D3D12", "移植"],
+      "relevance": "low"
+    },
+    {
+      "repo": "nexu-io/opengame",
+      "summary": "把 Claude Code / Codex / DeepSeek 这类编码 agent 变成一整套 AI 游戏工作室，做完能直接发抖音和微信小游戏",
+      "whyHot": "第一次把「agent 做游戏」和「发到抖音/微信小游戏变现」接成一条流水线，25 个可改模板把门槛压到一句话",
+      "brief": "定位是「给 agent 用的 Unity / Unreal」：给一个想法，走完 3D 场景、美术、音乐、配音到可玩的整条流程。内置 25 个可玩模板（3D、体素、二次元、像素、9:16），整份源码可改，换角色换画风几分钟搞定。带自动化逻辑检查、数值平衡模拟、无头试玩、封面与预告片生成，能导出单文件 9:16 可玩广告，并接微信小游戏、抖音、TikTok、itch.io 的发布路径。BYOA + BYOK，本地 agent 和自备 key 都行。",
+      "forYou": "这条对你最实用：你本来就在做抖音内容和 agent 团队，它把「agent 产出 → 9:16 竖屏 → 抖音发布」接好了，可以拿它试一期互动小游戏。",
+      "tags": ["AI agent", "游戏", "抖音", "微信小游戏", "MCP"],
+      "relevance": "high"
+    },
+    {
+      "repo": "fxceless/victory-fork",
+      "summary": "第三个 GTA6 分支：作者放弃自己那条线，整体并到 VIctory-NVIDIA 上继续补水面修复",
+      "whyHot": "罕见的「公开认输」式 fork——他把两边的实测帧率写清楚，承认自己慢一半，然后整体切换过去",
+      "brief": "27 号起这个仓库的树就是 VIctory-NVIDIA 的 959dcaf 提交，作者自己那条线停了。理由写得很实在：在他那台 RTX 4070 + 32 GB 上，对方 1440p 开放世界平均 17 帧，自己的代码在最忙场景只有 10 帧；他主动说明两组不是同一段场景、不算严格对比，但差距大到不用犹豫。他在这份树上补了水面修复，光追默认开启，1080p 升到 1440p 约 15 帧。",
+      "forYou": "无直接用处。但它「先量、再认、然后整体切换」的决策方式，比任何技术细节都值得学——不护着自己的代码。",
+      "tags": ["GTA6", "fork", "光追"],
+      "relevance": "low"
+    },
+    {
+      "repo": "Reukix/Reloc",
+      "summary": "在 iPhone 上自己造一个虚拟 GPS 外设，不越狱、不连电脑就能改定位",
+      "whyHot": "iOS 改定位一直是「越狱」或「挂代理」两条路，它走了第三条：用系统 CoreAccessories 伪造 iAP2 外设",
+      "brief": "不走网络层改写，而是在本机建虚拟外设连接，完成 iAP2 链路同步、MFi-v3 鉴权和 NMEA-0183 报文流式下发，让系统把它当标准外设 GPS 收坐标。功能上支持地图选点、贴路规划、手绘轨迹、GPX 导入导出、360° 虚拟摇杆漫游，内置 GCJ-02 与 WGS-84 双向纠偏（港澳台与海外零偏移）。作者已宣布核心功能完结，后续只做兼容性维护。",
+      "forYou": "你不做 iOS 开发，用不上；但「用外设协议绕过系统校验」这个思路，跟你做协议分析和逆向是一个路子。",
+      "tags": ["iOS", "定位", "iAP2", "协议"],
+      "relevance": "low"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "summary": "前 Cursor 工程师的 skill：把任务切成小块，每块形式化验证，最后再验这些块能拼起来",
+      "whyHot": "「agent 说做完了，你一打开发现只是差不多能用」是所有人的痛点，这个 skill 直接冲着最后 10% 去",
+      "brief": "给 Claude Code、Cursor、Codex、Pi 用的开源 skill。做法是把一个需求拆成若干可独立验证的小块，每块先写形式化规格再实现，逐块验证通过后，再检查块与块之间的接口能不能对上，最后才交付。作者给了自己的数据：一个人 30 天烧 136B token，月产 1000+ 个 PR，回滚率低于 2%。README 明说它要解决的就是「看起来没问题、其实没准备好上线」这个具体症状。",
+      "forYou": "你手上一堆自写 skill，这套「先写规格、分块验证、再验拼装」的结构，正好补上 dsh 技能里最容易缺的验证那一环。",
+      "tags": ["skill", "形式化验证", "agent", "Claude Code"],
+      "relevance": "high"
+    },
+    {
+      "repo": "gary23w/f-ck_data_brokers",
+      "summary": "一个单文件 Python 脚本，替你去数据经纪商那里批量提交退出与删除请求",
+      "whyHot": "作者本职就是干「帮人删数据」这行的，直接把私活流程开源；还带 MCP server，能挂到 agent 上跑",
+      "brief": "无依赖的一个 py 文件，在你本机跑，个人资料不出本机，按各州与各国隐私法（CCPA、GDPR、LGPD、PIPEDA）批量生成并提交 opt-out 和删除请求。作者自述本职就是替人清数据，说 GPT-4 之后数据经纪商的产量涨了近千倍、「人肉搜索」站多出上百个表亲。README 里也直说做不到全自动，只能把最费时的那段流程开源出来。仓库里带 MCP server 配置。",
+      "forYou": "你手里有 OSINT 那条线，这个是反着用：先把自己从这些站里撤掉。带 MCP 也方便直接挂到 agent 上批量跑。",
+      "tags": ["隐私", "数据删除", "OSINT", "MCP", "Python"],
+      "relevance": "medium"
+    },
+    {
+      "repo": "Leaf82770/windows-mica-backdrop-customizer",
+      "summary": "给普通 Win32 老程序套上 Win11 的 Mica 和亚克力半透明背景",
+      "whyHot": "Win11 的 Mica 一直是新应用专属，这个工具把它强行接到老桌面程序上，而且不用改对方任何源码",
+      "brief": "C# 写的 Win11 桌面小工具，通过 Desktop Window Manager 给传统 Win32 窗口请求系统级背景材质，支持 Mica、Acrylic 和多档背景选项，可以按应用单独设规则，而不是全局一刀切。纯图形界面操作，不写命令、不改程序源码。发布页给的是解压即用的 exe，注意要跟 libvlc.dll 放在同一个目录里才能启动。",
+      "forYou": "你一天到晚都在 Windows 上，这类小工具能让长期盯着的窗口顺眼不少；做界面时的材质参考也能用上。",
+      "tags": ["Windows 11", "Mica", "桌面美化", "C#"],
+      "relevance": "medium"
+    }
+  ]
+}
